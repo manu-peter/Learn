@@ -1,0 +1,21 @@
+apiVersion: configuration.konghq.com/v1
+kind: KongConsumer
+metadata:
+  name: taskflow-user
+  namespace: dev
+  annotations:
+    kubernetes.io/ingress.class: "kong"
+username: taskflow-user
+credentials:
+  - taskflow-apikey
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: taskflow-apikey
+  namespace: dev
+  labels:
+    konghq.com/credential: key-auth
+    konghq.com/secret: "true"
+stringData:
+  key: secret-api-key-123
