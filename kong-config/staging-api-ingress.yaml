@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: backend-api
+  namespace: staging
+  annotations:
+    konghq.com/strip-path: "false"
+    konghq.com/plugins: api-key-auth
+spec:
+  ingressClassName: kong
+  rules:
+    - host: staging.local
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: backend
+                port:
+                  number: 5000

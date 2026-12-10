@@ -5,4 +5,15 @@ metadata:
   namespace: staging
 spec:
   mtls:
-    mode: PERMISSIVE
+    mode: STRICT
+---
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: backend-istio-mtls
+  namespace: staging
+spec:
+  host: backend.staging.svc.cluster.local
+  trafficPolicy:
+    tls:
+      mode: ISTIO_MUTUAL
