@@ -19,7 +19,7 @@ spec:
         fsGroup: 1001
       containers:
       - name: backend
-        image: manu144/learn:c178da1
+        image: manu144/learn:90b7409
         ports:
         - containerPort: 5000
         env:
